@@ -1,6 +1,6 @@
 [project]
 name = "comfyui-magik-combo-switch"
-version = "2.0.0"
+version = "2.0.1"
 description = 'Magik Combo Switch: one dynamic lazy switch node with a configurable number of input/output pairs'
 authors = [{name = "IA-gyz"}]
 license = {text = "MIT"}

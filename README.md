@@ -8,9 +8,10 @@ A ComfyUI custom node pack with a single dynamic switch node.
 
 One boolean `switch` controls any number of parallel switches:
 
-- `pairs` (INT, 1-8, default 2) sets how many input/output pairs are shown. The frontend adds/removes the `on_true_i` / `on_false_i` inputs and `out_i` outputs dynamically when this widget changes.
+- `pairs` (INT, 1-8, default 2) sets how many input/output pairs are shown. The frontend adds/removes the `on_true_i` / `on_false_i` inputs and `out_i` outputs dynamically when this widget changes. Reducing `pairs` removes the hidden sockets and **disconnects any links attached to them**; raising `pairs` again recreates empty sockets — the connections are not restored.
 - For each pair `i`, `out_i` returns `on_true_i` when `switch` is true, otherwise `on_false_i`.
 - All pair inputs are `*` (any type) and **lazy**: only the branch selected by `switch` is evaluated, so the unselected branch never runs.
+- If the input selected by `switch` for a pair is not connected, that `out_i` evaluates to `None`. The node never fails execution because of an unconnected branch; only connected, selected branches are evaluated.
 
 This replaces the previous fixed `MagikCombo2xSwitch` / `MagikCombo3xSwitch` / `MagikCombo4xSwitch` nodes with one node whose input/output count is configurable.
 

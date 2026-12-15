@@ -36,7 +36,11 @@ class MagikComboSwitch:
         needed = []
         for i in range(1, min(int(pairs), MAX_PAIRS) + 1):
             name = f"on_true_{i}" if switch else f"on_false_{i}"
-            if kwargs.get(name) is None:
+            # The engine omits unconnected inputs from kwargs entirely, while a
+            # connected-but-unevaluated lazy input arrives as None. Only request
+            # evaluation for connected inputs; asking for an unconnected one
+            # makes the engine raise NodeInputError and fail the whole prompt.
+            if name in kwargs and kwargs[name] is None:
                 needed.append(name)
         return needed
 
